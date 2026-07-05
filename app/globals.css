@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-dark: #0A2E1A;
+  --bg-black: #0D0D0D;
+  --bg-surface: #111D14;
+  --bg-light: #F5EDD6;
+  --gold: #D4A017;
+  --gold-muted: #8A6A0A;
+  --coral: #FF4E2A;
+  --coral-hover: #E03A18;
+  --cream: #F5EDD6;
+  --text-primary: #F5EDD6;
+  --text-muted: #8A9E8D;
+  --border: rgba(212, 160, 23, 0.2);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  }
+  
+  h1, h2, h3, .font-display {
+    font-family: var(--font-dela), var(--font-sans), sans-serif;
+  }
+  
+  .font-mono {
+    font-family: var(--font-mono), monospace;
+  }
+}
+
+@layer utilities {
+  .ankara-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpolygon points='20,2 38,11 38,29 20,38 2,29 2,11' fill='none' stroke='%23D4A017' stroke-width='0.8'/%3E%3Cline x1='20' y1='2' x2='20' y2='38' stroke='%23D4A017' stroke-width='0.3'/%3E%3Cline x1='2' y1='20' x2='38' y2='20' stroke='%23D4A017' stroke-width='0.3'/%3E%3C/svg%3E");
+    background-size: 40px 40px;
+  }
+  
+  /* Entrance animations */
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  
+  .fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animations and keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
